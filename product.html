@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>سایت پرینتر، صفحه محصول</title>
+<link rel="stylesheet" href="ds.css">
+<style>
+.path{font-size:14px;padding:14px 0 22px;color:var(--soft)}
+.p{display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:start}
+.view{background:linear-gradient(#e6e7eb,#eeeef1);border-radius:24px;padding:40px;display:grid;place-items:center}
+.view img{height:min(520px,58vh);object-fit:contain}
+.thumbs{display:flex;gap:10px;margin-top:12px}
+.thumbs button{width:76px;height:76px;border:1px solid transparent;border-radius:14px;background:#e9e9ed;padding:8px;cursor:pointer}
+.thumbs button[aria-pressed=true]{border-color:var(--ink)}
+.thumbs img{height:100%;margin:auto;object-fit:contain}
+.buy h1{font-size:clamp(28px,3.4vw,40px)}
+.price{font-size:25px;font-weight:700;margin:20px 0 2px}
+.stock{color:#1c6b3c;font-size:15px}
+.acts{display:grid;gap:10px;margin:24px 0}
+dl{border-top:1px solid var(--line)}
+dl div{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--soft)}
+dd{margin:0;font-weight:550;text-align:left}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.fit{list-style:none;padding:0;margin-top:14px}
+.fit li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
+.roi{background:#fff}
+.roi form{display:grid;gap:16px}
+.res{align-self:center}
+.res output{display:block;font-size:clamp(30px,4vw,46px);font-weight:750;line-height:1.5}
+.bar{display:none}
+@media(max-width:860px){
+ .p,.two{grid-template-columns:minmax(0,1fr);gap:30px}
+ .view{padding:24px}
+ .view img{height:300px}
+ .acts .main{display:none}
+ .bar{display:flex;position:sticky;bottom:0;z-index:5;background:#fff;border-top:1px solid var(--line);padding:10px 20px calc(10px + env(safe-area-inset-bottom));justify-content:space-between;align-items:center;gap:14px}
+}
+</style>
+</head>
+<body>
+<div id="top"></div>
+<main>
+<div class="w">
+ <p class="path"><a href="index.html#printers">پرینترها</a> ‹ <span data-f="name"></span></p>
+ <div class="p">
+  <div>
+   <div class="view"><img id="big" src="img/building.webp" alt="پرینتر مدل ب، چاپ ماکت"></div>
+   <div class="thumbs">
+    <button aria-pressed="true" data-s="building" aria-label="چاپ ماکت"><img src="img/building.webp" alt=""></button>
+    <button aria-pressed="false" data-s="industry" aria-label="چاپ چرخ‌دنده"><img src="img/industry.webp" alt=""></button>
+    <button aria-pressed="false" data-s="school" aria-label="چاپ موشک"><img src="img/school.webp" alt=""></button>
+   </div>
+  </div>
+  <div class="buy">
+   <h1 data-f="name"></h1>
+   <p class="soft" data-f="text"></p>
+   <p class="price" data-f="priceText"></p>
+   <p class="stock">موجود، تحویل تا <span data-f="days"></span> روز کاری</p>
+   <div class="acts"><a class="btn main" href="order.html">خرید</a><a class="btn" href="order.html?type=org">پیش‌فاکتور برای شرکت</a></div>
+   <dl>
+    <div><dt>فضای چاپ</dt><dd><span data-f="size"></span> سانتی‌متر</dd></div>
+    <div><dt>نازکی لایه</dt><dd>۰٫۱ میلی‌متر</dd></div>
+    <div><dt>مواد</dt><dd data-f="mat"></dd></div>
+    <div><dt>گارانتی</dt><dd data-f="war"></dd></div>
+   </dl>
+   <p style="margin-top:20px"><a class="link" href="#">سوال دارم</a></p>
+  </div>
+ </div>
+</div>
+
+<section class="s"><div class="w two">
+ <div><h2>مواد سازگار</h2><ul class="fit">
+  <li><span>PLA، یک کیلو</span><a class="link small" href="#">۱٬۲۰۰٬۰۰۰ تومان</a></li>
+  <li><span>PLA مات، یک کیلو</span><a class="link small" href="#">ناموجود، خبرم کن</a></li>
+ </ul></div>
+ <div><h2>همراه دستگاه</h2><ul class="fit">
+  <li>نصب و آموزش <span class="soft">یک جلسه</span></li>
+  <li>قطعات یدکی <span class="soft">موجود</span></li>
+  <li>ثبت سریال و پیگیری تعمیر <span class="soft">در حساب شما</span></li>
+ </ul></div>
+</div></section>
+
+<section class="s roi"><div class="w two">
+ <form id="roi">
+  <h2>کی پولش برمی‌گردد؟</h2>
+  <label class="field">چند قطعه در ماه چاپ می‌کنید؟<input inputmode="numeric" name="n" value="۴۰"></label>
+  <label class="field">الان برای هر قطعه چند تومان به بیرون می‌دهید؟<input inputmode="numeric" name="out" value="۴۰۰٬۰۰۰"></label>
+  <label class="field">مواد و برق هر قطعه با این دستگاه، تومان<input inputmode="numeric" name="own" value="۱۰۰٬۰۰۰"></label>
+ </form>
+ <div class="res" aria-live="polite"><p class="soft">برگشت هزینه دستگاه، حدوداً</p><output id="months"></output><p class="soft small" id="why"></p></div>
+</div></section>
+</main>
+<div class="bar"><b data-f="priceText"></b><a class="btn main" href="order.html">خرید</a></div>
+<div id="foot"></div>
+<script src="ds.js"></script>
+<script>
+model.priceText = toman(model.price);
+$$('[data-f]').forEach(e => e.textContent = model[e.dataset.f]);
+$$('a[href^="order.html"]').forEach(a => a.href += (a.search ? '&' : '?') + 'm=' + modelKey);
+$$('.thumbs button').forEach(b => b.onclick = () => {
+  $('#big').src = `img/${b.dataset.s}.webp`;
+  $('#big').alt = 'پرینتر ' + model.name + '، ' + b.ariaLabel;
+  $$('.thumbs button').forEach(x => x.ariaPressed = x === b);
+});
+
+$(`.thumbs [data-s=${model.img}]`).click();
+
+const form = $('#roi');
+function roi() {
+  const [n, out, own] = ['n', 'out', 'own'].map(k => +en(form.elements[k].value));
+  const saving = n * (out - own);
+  if (saving <= 0) {
+    $('#months').textContent = 'با این عددها برنمی‌گردد';
+    $('#why').textContent = 'تعداد را بنویسید. هزینه هر قطعه با دستگاه هم باید کمتر از قیمت بیرون باشد.';
+    return;
+  }
+  const m = model.price / saving;
+  $('#months').textContent = m > 60 ? 'بیشتر از ۵ سال' : m < 1 ? 'کمتر از یک ماه' : fa(Math.ceil(m)) + ' ماه';
+  $('#why').textContent = 'صرفه‌جویی ماهانه: ' + toman(saving) + '. دستمزد و تعمیر حساب نشده است.';
+}
+$$('input', form).forEach(i => i.oninput = () => { const v = en(i.value); i.value = v ? fa(+v) : ''; roi(); });
+form.onsubmit = e => e.preventDefault();
+roi();
+</script>
+</body>
+</html>
