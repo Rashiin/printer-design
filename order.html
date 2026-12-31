@@ -18,6 +18,7 @@ legend{font-size:18px;font-weight:700;margin-bottom:12px;padding:0}
 .opt label:has(:checked){border-color:var(--ink)}
 .opt input{accent-color:var(--ink);width:18px;height:18px;flex:none}
 .opt span{flex:1}
+.opt em{font-style:normal}
 .opt small{display:block;color:var(--soft);font-size:13.5px}
 .sum{background:#fff;border-radius:var(--r);padding:24px;position:sticky;top:20px}
 .line{display:flex;gap:16px;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line)}
@@ -53,7 +54,7 @@ legend{font-size:18px;font-weight:700;margin-bottom:12px;padding:0}
    <label class="field full" id="addr">نشانی<input name="address" autocomplete="street-address"></label>
   </div></fieldset>
   <fieldset><legend>تحویل</legend><div class="opt">
-   <label><input type="radio" name="ship" value="1500000" checked><span>ارسال با بیمه<small>تا <span id="days"></span> روز کاری</small></span>۱٬۵۰۰٬۰۰۰ تومان</label>
+   <label><input type="radio" name="ship" value="1500000" checked><span>ارسال با بیمه<small>تا <span id="days"></span> روز کاری</small></span><em id="shipFee">۱٬۵۰۰٬۰۰۰ تومان</em></label>
    <label><input type="radio" name="ship" value="0"><span>تحویل حضوری<small>با هماهنگی قبلی</small></span>رایگان</label>
   </div></fieldset>
   <fieldset><legend>پرداخت</legend><div class="opt">
@@ -77,9 +78,11 @@ legend{font-size:18px;font-weight:700;margin-bottom:12px;padding:0}
 <script>
 const form = $('#f'), F = form.elements;
 let q = 1;
-$('#pic').src = `img/${model.img}.webp`;
+$('#pic').src = `img/${model.shots[0][0]}.webp`;
 $('#pn').textContent = 'پرینتر ' + model.name;
 $('#days').textContent = model.days;
+const quote = !model.price;
+if (quote) { F.pay.value = 'invoice'; F.type.value = 'org'; F.pay[0].closest('label').hidden = true; $('#shipFee').textContent = 'در پیش‌فاکتور'; }
 if (new URLSearchParams(location.search).get('type') === 'org') { F.type.value = 'org'; F.pay.value = 'invoice'; }
 
 function draw() {
@@ -88,9 +91,9 @@ function draw() {
   $('#addr').hidden = !ship;
   F.address.required = !!ship;
   $('#q').textContent = fa(q);
-  $('#a').textContent = toman(q * model.price);
-  $('#b').textContent = ship ? toman(ship) : 'رایگان';
-  $('#c').textContent = toman(q * model.price + ship);
+  $('#a').textContent = quote ? 'با استعلام' : toman(q * model.price);
+  $('#b').textContent = !ship ? 'رایگان' : quote ? 'در پیش‌فاکتور' : toman(ship);
+  $('#c').textContent = quote ? 'در پیش‌فاکتور' : toman(q * model.price + ship);
   $('#go').textContent = F.pay.value === 'invoice' ? 'گرفتن پیش‌فاکتور' : 'رفتن به پرداخت';
 }
 form.onchange = draw;
@@ -107,8 +110,8 @@ form.onsubmit = e => {
     return;
   }
   const inv = F.pay.value === 'invoice';
-  $('#dt').textContent = inv ? 'پیش‌فاکتور آماده است' : 'سفارش ثبت شد';
-  $('#dp').textContent = (inv ? 'در سایت اصلی، فایل پیش‌فاکتور اینجا می‌آید.' : 'در سایت اصلی، قبل از این صفحه به درگاه بانک می‌روید و شماره پیگیری اینجا می‌آید.') + ' این نمونه طراحی است و سفارشی ثبت نشد.';
+  $('#dt').textContent = quote ? 'درخواست شما ثبت شد' : inv ? 'پیش‌فاکتور آماده است' : 'سفارش ثبت شد';
+  $('#dp').textContent = (quote ? 'در سایت اصلی، کارشناس قیمت را بررسی می‌کند و پیش‌فاکتور اینجا می‌آید.' : inv ? 'در سایت اصلی، فایل پیش‌فاکتور اینجا می‌آید.' : 'در سایت اصلی، قبل از این صفحه به درگاه بانک می‌روید و شماره پیگیری اینجا می‌آید.') + ' این نمونه طراحی است و سفارشی ثبت نشد.';
   form.hidden = true;
   $('#done').hidden = false;
   $('#done').focus();

@@ -15,6 +15,8 @@
 .thumbs button{width:76px;height:76px;border:1px solid transparent;border-radius:14px;background:#e9e9ed;padding:8px;cursor:pointer}
 .thumbs button[aria-pressed=true]{border-color:var(--ink)}
 .thumbs img{height:100%;margin:auto;object-fit:contain}
+.thumbs .vid{display:grid;place-items:center;font-size:12px;line-height:1.4;gap:0}
+#film{height:min(520px,58vh);display:grid;place-items:center;text-align:center}
 .buy h1{font-size:clamp(28px,3.4vw,40px)}
 .price{font-size:25px;font-weight:700;margin:20px 0 2px}
 .stock{color:#1c6b3c;font-size:15px}
@@ -34,7 +36,7 @@ dd{margin:0;font-weight:550;text-align:left}
 @media(max-width:860px){
  .p,.two{grid-template-columns:minmax(0,1fr);gap:30px}
  .view{padding:24px}
- .view img{height:300px}
+ .view img,#film{height:300px}
  .acts .main{display:none}
  .bar{display:flex;position:sticky;bottom:0;z-index:5;background:#fff;border-top:1px solid var(--line);padding:10px 20px calc(10px + env(safe-area-inset-bottom));justify-content:space-between;align-items:center;gap:14px}
 }
@@ -47,12 +49,8 @@ dd{margin:0;font-weight:550;text-align:left}
  <p class="path"><a href="index.html#printers">پرینترها</a> ‹ <span data-f="name"></span></p>
  <div class="p">
   <div>
-   <div class="view"><img id="big" src="img/building.webp" alt="پرینتر مدل ب، چاپ ماکت"></div>
-   <div class="thumbs">
-    <button aria-pressed="true" data-s="building" aria-label="چاپ ماکت"><img src="img/building.webp" alt=""></button>
-    <button aria-pressed="false" data-s="industry" aria-label="چاپ چرخ‌دنده"><img src="img/industry.webp" alt=""></button>
-    <button aria-pressed="false" data-s="school" aria-label="چاپ موشک"><img src="img/school.webp" alt=""></button>
-   </div>
+   <div class="view"><img id="big" alt=""><p id="film" class="soft" hidden>ویدیوی واقعی کار دستگاه اینجا پخش می‌شود</p></div>
+   <div class="thumbs" id="thumbs"></div>
   </div>
   <div class="buy">
    <h1 data-f="name"></h1>
@@ -62,7 +60,7 @@ dd{margin:0;font-weight:550;text-align:left}
    <div class="acts"><a class="btn main" href="order.html">خرید</a><a class="btn" href="order.html?type=org">پیش‌فاکتور برای شرکت</a></div>
    <dl>
     <div><dt>فضای چاپ</dt><dd><span data-f="size"></span> سانتی‌متر</dd></div>
-    <div><dt>نازکی لایه</dt><dd>۰٫۱ میلی‌متر</dd></div>
+    <div><dt>نازکی لایه</dt><dd data-f="layer"></dd></div>
     <div><dt>مواد</dt><dd data-f="mat"></dd></div>
     <div><dt>گارانتی</dt><dd data-f="war"></dd></div>
    </dl>
@@ -72,9 +70,7 @@ dd{margin:0;font-weight:550;text-align:left}
 </div>
 
 <section class="s"><div class="w two">
- <div><h2>مواد سازگار</h2><ul class="fit">
-  <li><span>PLA، یک کیلو</span><a class="link small" href="#">۱٬۲۰۰٬۰۰۰ تومان</a></li>
-  <li><span>PLA مات، یک کیلو</span><a class="link small" href="#">ناموجود، خبرم کن</a></li>
+ <div><h2>مواد سازگار</h2><ul class="fit" id="goods">
  </ul></div>
  <div><h2>همراه دستگاه</h2><ul class="fit">
   <li>نصب و آموزش <span class="soft">یک جلسه</span></li>
@@ -83,7 +79,7 @@ dd{margin:0;font-weight:550;text-align:left}
  </ul></div>
 </div></section>
 
-<section class="s roi"><div class="w two">
+<section class="s roi" id="roiBox"><div class="w two">
  <form id="roi">
   <h2>کی پولش برمی‌گردد؟</h2>
   <label class="field">چند قطعه در ماه چاپ می‌کنید؟<input inputmode="numeric" name="n" value="۴۰"></label>
@@ -97,16 +93,26 @@ dd{margin:0;font-weight:550;text-align:left}
 <div id="foot"></div>
 <script src="ds.js"></script>
 <script>
-model.priceText = toman(model.price);
 $$('[data-f]').forEach(e => e.textContent = model[e.dataset.f]);
 $$('a[href^="order.html"]').forEach(a => a.href += (a.search ? '&' : '?') + 'm=' + modelKey);
+if (!model.price) {
+  $$('.acts .main, .bar .main').forEach(a => a.textContent = 'درخواست قیمت');
+  $('.acts .btn:not(.main)').hidden = true;
+  $('.stock').textContent = `سفارشی، تحویل حدود ${model.days} روز کاری`;
+}
+$('#goods').innerHTML = model.goods.map(g => `<li><span>${g[0]}</span><a class="link small" href="#">${g[1]}</a></li>`).join('');
+
+$('#thumbs').innerHTML = model.shots.map(([k, t]) => `<button data-s="${k}" aria-label="${t}"><img src="img/${k}.webp" alt=""></button>`).join('') +
+  '<button class="vid" data-s=""><svg width="20" height="22" viewBox="0 0 20 22" fill="currentColor" aria-hidden="true"><path d="M2 1.5v19L19 11z"/></svg>ویدیو</button>';
 $$('.thumbs button').forEach(b => b.onclick = () => {
-  $('#big').src = `img/${b.dataset.s}.webp`;
-  $('#big').alt = 'پرینتر ' + model.name + '، ' + b.ariaLabel;
+  const film = !b.dataset.s;
+  $('#film').hidden = !film;
+  $('#big').hidden = film;
+  if (!film) { $('#big').src = `img/${b.dataset.s}.webp`; $('#big').alt = 'پرینتر ' + model.name + '، ' + b.ariaLabel; }
   $$('.thumbs button').forEach(x => x.ariaPressed = x === b);
 });
-
-$(`.thumbs [data-s=${model.img}]`).click();
+$('.thumbs button').click();
+$('#roiBox').hidden = !model.price;
 
 const form = $('#roi');
 function roi() {

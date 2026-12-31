@@ -4,13 +4,21 @@ const fa = n => Math.round(n).toLocaleString('fa-IR'), toman = n => fa(n) + ' ت
 const en = s => s.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\D/g, '');
 
 // Sample products. Names, prices and specs are placeholders until the client sends the real ones.
+// A model without a price is sold by quote.
 const MODELS = {
-  a: {name: 'مدل الف', img: 'school', price: 45e6, days: '۲', text: 'پرینتر پلاستیکی برای مدرسه و شروع کار. راه‌اندازی ساده و کم‌صدا.', size: '۱۸ × ۱۸ × ۱۸', mat: 'PLA، PETG', war: '۱۲ ماه'},
-  b: {name: 'مدل ب', img: 'building', price: 80e6, days: '۳', text: 'پرینتر پلاستیکی برای دفتر معماری. ماکت بزرگ را یک‌تکه و با لایه‌های ظریف چاپ می‌کند.', size: '۳۰ × ۳۰ × ۳۰', mat: 'PLA، PETG، TPU', war: '۱۲ ماه'},
-  c: {name: 'مدل ج', img: 'industry', price: 120e6, days: '۷', text: 'پرینتر پلاستیکی برای کارگاه. قطعه محکم و کار پشت سر هم.', size: '۲۵ × ۲۵ × ۲۵', mat: 'PLA، ABS، نایلون', war: '۱۸ ماه'}
+  a: {name: 'مدل الف', kind: 'پلاستیکی', shots: [['building', 'چاپ ماکت'], ['school', 'چاپ مدل آموزشی'], ['industry', 'چاپ چرخ‌دنده']], price: 80e6, days: '۳', layer: '۰٫۱ میلی‌متر', war: '۱۲ ماه',
+    text: 'پرینتر پلاستیکی برای معماری، آموزش و نمونه اولیه. قطعه بزرگ را یک‌تکه چاپ می‌کند.', size: '۳۰ × ۳۰ × ۳۰', mat: 'PLA، PETG، TPU',
+    goods: [['PLA، یک کیلو', '۱٬۲۰۰٬۰۰۰ تومان'], ['PETG، یک کیلو', '۱٬۴۰۰٬۰۰۰ تومان'], ['TPU، یک کیلو', 'ناموجود، خبرم کن']]},
+  b: {name: 'مدل ب', kind: 'رزینی', shots: [['ring', 'چاپ انگشتر'], ['teeth', 'چاپ مدل دندان']], price: 110e6, days: '۵', layer: '۰٫۰۳ میلی‌متر', war: '۱۲ ماه',
+    text: 'پرینتر رزینی برای دندان‌پزشکی و طلاسازی. جزئیات ریز و سطح صاف.', size: '۲۰ × ۱۲ × ۲۰', mat: 'رزین معمولی، دندانی، ریخته‌گری',
+    goods: [['رزین معمولی، یک لیتر', '۲٬۵۰۰٬۰۰۰ تومان'], ['رزین دندانی، یک لیتر', '۶٬۰۰۰٬۰۰۰ تومان'], ['رزین ریخته‌گری، یک لیتر', 'ناموجود، خبرم کن']]},
+  c: {name: 'مدل ج', kind: 'فلزی', shots: [['metal', 'چاپ چرخ‌دنده فلزی']], price: 0, days: '۳۰', layer: '۰٫۰۵ میلی‌متر', war: '۱۸ ماه',
+    text: 'پرینتر فلزی برای تولید قطعه صنعتی. قطعه نهایی را مستقیم از فلز می‌سازد.', size: '۲۵ × ۲۵ × ۳۰', mat: 'پودر استیل، آلومینیوم، تیتانیوم',
+    goods: [['پودر استیل', 'قیمت با استعلام'], ['پودر آلومینیوم', 'قیمت با استعلام'], ['پودر تیتانیوم', 'قیمت با استعلام']]}
 };
 const asked = new URLSearchParams(location.search).get('m');
-const modelKey = MODELS[asked] ? asked : 'b', model = MODELS[modelKey];
+const modelKey = MODELS[asked] ? asked : 'a', model = MODELS[modelKey];
+model.priceText = model.price ? toman(model.price) : 'قیمت با استعلام';
 
 $('#top').outerHTML = `<header class="top w"><a class="brand" href="index.html">نام برند</a>
 <nav id="nav" aria-label="منوی اصلی"><a href="index.html#printers">پرینترها</a><a href="#">مواد اولیه</a><a href="#">قطعات</a><a href="index.html#print">خدمات چاپ</a><a href="index.html#compare">مقایسه</a></nav>

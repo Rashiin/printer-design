@@ -57,6 +57,9 @@ tbody th{color:var(--soft);font-size:15px;width:24%}
  th,td{padding:14px 4px}
  thead th{font-size:14px}
  tbody th{font-size:13px}
+ .uses{width:100%}
+ .uses label{flex:1}
+ .uses span{padding:0;font-size:13.5px}
  .cta .btn{padding:0 18px;font-size:14px}
  .items{grid-template-columns:1fr;gap:14px}
  .item{display:grid;grid-template-columns:104px 1fr;gap:0 18px;padding:20px}
@@ -79,11 +82,15 @@ tbody th{color:var(--soft);font-size:15px;width:24%}
    <img class="on" data-k="building" src="img/building.webp" alt="پرینتر سه‌بعدی با ماکت یک برج">
    <img data-k="industry" src="img/industry.webp" alt="پرینتر سه‌بعدی با یک چرخ‌دنده">
    <img data-k="school" src="img/school.webp" alt="پرینتر سه‌بعدی با مدل یک موشک">
+   <img data-k="teeth" src="img/teeth.webp" alt="پرینتر رزینی با مدل دندان">
+   <img data-k="ring" src="img/ring.webp" alt="پرینتر رزینی با یک انگشتر">
   </div>
   <fieldset class="uses"><legend class="vh">کاربرد</legend>
    <label><input type="radio" name="u" value="building" checked><span>معماری</span></label>
    <label><input type="radio" name="u" value="industry"><span>صنعت</span></label>
    <label><input type="radio" name="u" value="school"><span>آموزش</span></label>
+   <label><input type="radio" name="u" value="teeth"><span>پزشکی</span></label>
+   <label><input type="radio" name="u" value="ring"><span>طلا</span></label>
   </fieldset>
  </main>
 </div>
@@ -91,9 +98,9 @@ tbody th{color:var(--soft);font-size:15px;width:24%}
 <section class="s" id="printers"><div class="w">
  <div class="head"><h2>کدام پرینتر به کارتان می‌آید؟</h2><a class="link" href="#compare">مقایسه هر سه</a></div>
  <div class="items">
-  <a class="item" href="product.html?m=a"><img src="img/school.webp" alt=""><h3>مدل الف</h3><p class="soft">برای مدرسه و شروع کار. راه‌اندازی ساده و کم‌صدا.</p><b>۴۵٬۰۰۰٬۰۰۰ تومان</b></a>
-  <a class="item" href="product.html?m=b"><img src="img/building.webp" alt=""><h3>مدل ب</h3><p class="soft">برای دفتر معماری. ماکت بزرگ با لایه‌های ظریف.</p><b>۸۰٬۰۰۰٬۰۰۰ تومان</b></a>
-  <a class="item" href="product.html?m=c"><img src="img/industry.webp" alt=""><h3>مدل ج</h3><p class="soft">برای کارگاه. قطعه محکم و کار پشت سر هم.</p><b>۱۲۰٬۰۰۰٬۰۰۰ تومان</b></a>
+  <a class="item" href="product.html?m=a"><img src="img/building.webp" alt=""><h3>پلاستیکی، مدل الف</h3><p class="soft">برای معماری، آموزش و نمونه اولیه.</p><b>۸۰٬۰۰۰٬۰۰۰ تومان</b></a>
+  <a class="item" href="product.html?m=b"><img src="img/ring.webp" alt=""><h3>رزینی، مدل ب</h3><p class="soft">برای دندان‌پزشکی و طلاسازی. جزئیات ریز.</p><b>۱۱۰٬۰۰۰٬۰۰۰ تومان</b></a>
+  <a class="item" href="product.html?m=c"><img src="img/metal.webp" alt=""><h3>فلزی، مدل ج</h3><p class="soft">برای تولید قطعه صنعتی از فلز.</p><b>قیمت با استعلام</b></a>
  </div>
 </div></section>
 
@@ -111,12 +118,12 @@ tbody th{color:var(--soft);font-size:15px;width:24%}
 <section class="s" id="compare"><div class="w">
  <h2 style="margin-bottom:22px">مقایسه در یک نگاه</h2>
  <div class="tbl" tabindex="0" role="region" aria-label="جدول مقایسه"><table>
-  <thead><tr><td></td><th scope="col">مدل الف</th><th scope="col">مدل ب</th><th scope="col">مدل ج</th></tr></thead>
+  <thead><tr><td></td><th scope="col">پلاستیکی</th><th scope="col">رزینی</th><th scope="col">فلزی</th></tr></thead>
   <tbody>
-   <tr><th scope="row">مناسب</th><td>آموزش</td><td>معماری</td><td>صنعت</td></tr>
-   <tr><th scope="row">فضای چاپ، سانتی‌متر</th><td>۱۸ × ۱۸ × ۱۸</td><td>۳۰ × ۳۰ × ۳۰</td><td>۲۵ × ۲۵ × ۲۵</td></tr>
-   <tr><th scope="row">مواد</th><td>PLA، PETG</td><td>PLA، PETG، TPU</td><td>PLA، ABS، نایلون</td></tr>
-   <tr><th scope="row">تحویل</th><td>۲ روز کاری</td><td>۳ روز کاری</td><td>۷ روز کاری</td></tr>
+   <tr><th scope="row">مناسب</th><td>معماری، آموزش</td><td>دندان، طلا</td><td>صنعت</td></tr>
+   <tr><th scope="row">نقطه قوت</th><td>قطعه بزرگ</td><td>جزئیات ریز</td><td>استحکام</td></tr>
+   <tr><th scope="row">نازکی لایه، میلی‌متر</th><td>۰٫۱</td><td>۰٫۰۳</td><td>۰٫۰۵</td></tr>
+   <tr><th scope="row">تحویل</th><td>۳ روز کاری</td><td>۵ روز کاری</td><td>۳۰ روز کاری</td></tr>
    <tr><th scope="row">گارانتی</th><td>۱۲ ماه</td><td>۱۲ ماه</td><td>۱۸ ماه</td></tr>
   </tbody></table></div>
 </div></section>
@@ -132,7 +139,9 @@ tbody th{color:var(--soft);font-size:15px;width:24%}
 const text = {
   building: ['پرینترهای مناسب ماکت و مدل معماری', 'ماکت، مستقیم از فایل'],
   industry: ['پرینترهای مناسب قطعه و نمونه‌سازی', 'نمونه اولیه، بدون قالب'],
-  school: ['پرینترهای مناسب مدرسه و دانشگاه', 'ایده را در کلاس بسازید']
+  school: ['پرینترهای مناسب مدرسه و دانشگاه', 'ایده را در کلاس بسازید'],
+  teeth: ['پرینترهای مناسب پزشکی و دندان‌پزشکی', 'مدل دقیق هر بیمار'],
+  ring: ['پرینترهای مناسب طلا و جواهر', 'از طرح تا ریخته‌گری']
 };
 function show(k) {
   $('#sub').textContent = text[k][0];
